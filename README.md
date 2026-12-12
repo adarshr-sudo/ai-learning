@@ -7,7 +7,8 @@ Not a tutorial collection, not a bookmark dump. Every note makes a claim, shows 
 ---
 
 **Status:** Month 1, Week 1 · Dec 2026 → target completion Jun 2027
-**Plan:** [PLAN.md](PLAN.md) — 6 months, ~265 hours, 6 projects
+**Plan:** [PLAN.md](PLAN.md) — 6 months, ~265 hours, 6 projects, **one task per week**
+**Resources:** [RESOURCES.md](RESOURCES.md) — every link, grouped by what it's for
 **Notes:** 1 published (see index below)
 
 ## Why this exists
@@ -21,11 +22,14 @@ So this repo is the understanding built in public, one measured claim at a time.
 Three directories, one rule.
 
 ```
-PLAN.md        the 6-month curriculum — one project per month
+PLAN.md        the curriculum: per month a project, per week a task + the resources
+RESOURCES.md   every link in one place, grouped by purpose
 logs/          dated notes (YYYY-MM/YYYY-MM-DD-slug.md)
 experiments/   runnable code, one question each
 reading/       annotated sources — opinionated, short
 ```
+
+**Each week in PLAN.md is a task with a "done when" clause** and the specific resource to open for it. A week is complete when the task's condition is met — not when the video finished playing.
 
 **The rule:** if a note has no numbers and no next question, it's a bookmark, not a note — and it doesn't belong here. Template in [NOTES-FORMAT.md](NOTES-FORMAT.md).
 

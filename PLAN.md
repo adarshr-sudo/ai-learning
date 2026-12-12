@@ -4,6 +4,8 @@
 
 The rule that keeps this honest: each month ends with a **runnable project**, not a certificate. If the project doesn't work, the month doesn't count.
 
+Every week has a **task** (what you produce) and the **resources** to open for it. Consolidated list of every link: [RESOURCES.md](RESOURCES.md).
+
 | Month | Theme | Project | Hours |
 |---|---|---|---|
 | 1 | AI & LLM fundamentals | Mini GPT from scratch | ~45h |
@@ -17,176 +19,108 @@ The rule that keeps this honest: each month ends with a **runnable project**, no
 
 ## Month 1 — AI & LLM fundamentals
 
-**Primary course:** [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) — Andrej Karpathy · free · video + coding.
-Best starting point for understanding neural networks and GPT internals *as a software engineer*: you implement the components yourself instead of consuming a library.
-
-| Resource | What to learn |
-|---|---|
-| [PyTorch Tutorials](https://pytorch.org/tutorials/) | Tensors, autograd, neural networks |
-| [3Blue1Brown — Neural Networks](https://www.3blue1brown.com/topics/neural-networks) | Mathematical intuition |
-| [Hugging Face LLM Course](https://huggingface.co/learn/llm-course) | Tokenization and transformers |
-| Build GPT from scratch | Implementing GPT |
-| [Stanford CS336](https://stanford-cs336.github.io/) | Advanced language model internals |
-| [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) | Visual explanation of transformers |
-
+**Primary course:** [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) — Karpathy. Implement the components yourself instead of consuming a library.
 **Papers:** *Attention Is All You Need* · *Language Models are Few-Shot Learners*
 
-| Week | Focus |
-|---|---|
-| 1 | PyTorch, tensors and neural networks |
-| 2 | Backpropagation, micrograd and makemore |
-| 3 | Tokenization, embeddings and attention |
-| 4 | Transformers and GPT implementation |
+| Wk | Task — done when | Resources |
+|---|---|---|
+| 1 | **Two-layer MLP on MNIST, from scratch.** Tensors, `backward()`, SGD and a training loop written by hand. Done when loss curves are plotted and accuracy > 95%. | [PyTorch basics](https://pytorch.org/tutorials/beginner/basics/intro.html), [3B1B neural networks](https://www.3blue1brown.com/topics/neural-networks) |
+| 2 | **Rebuild micrograd, then makemore (bigram → MLP).** Done when your autograd engine matches PyTorch's gradients on a non-trivial graph, and you can explain why the MLP beats the bigram. | [Zero to Hero: videos 1–3](https://karpathy.ai/zero-to-hero.html) |
+| 3 | **BPE tokenizer from scratch + one attention head.** Done when your tokenizer round-trips a corpus and your attention output matches `nn.MultiheadAttention` for a fixed seed. | [HF LLM course ch. 2](https://huggingface.co/learn/llm-course/chapter2/1), [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) |
+| 4 | **Mini GPT, trained.** Assembled from your own blocks, trained on a small corpus, generating coherent text. Done when sampling works and you have a loss curve + a note explaining each block. | [Zero to Hero: GPT videos](https://karpathy.ai/zero-to-hero.html), [CS336 lectures](https://stanford-cs336.github.io/) |
 
-**Project — Mini GPT.** Implement and train a small GPT in PyTorch, without Hugging Face's model implementations. Target: trained on a small corpus, generating coherent text, with the attention implementation and training loop written by hand.
+**Project — Mini GPT.** Trained on a small corpus with hand-written attention and training loop. No `transformers` model classes. The note must include parameter count, tokens seen, final loss and three samples.
 
 ---
 
 ## Month 2 — LLM application engineering
 
-**Primary course:** [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) — free · lectures and practical engineering.
-Covers the engineering side of LLM applications. It's from 2023, so supplement with current API documentation — treat the architecture lessons as durable and the API details as perishable.
+**Primary course:** [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) — architecture lessons are durable, API details are perishable; supplement with current docs.
+**Papers:** none required this month — read the provider docs instead, they change faster.
 
-| Resource | What to learn |
-|---|---|
-| [OpenAI Prompt Engineering](https://platform.openai.com/docs/guides/prompt-engineering) | Prompt and context design |
-| [OpenAI Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs) | Schema-based JSON responses |
-| [OpenAI Function Calling](https://platform.openai.com/docs/guides/function-calling) | Tool integration |
-| [OpenAI Cookbook](https://cookbook.openai.com/) | Practical implementations |
-| [Anthropic Documentation](https://docs.anthropic.com/) | Claude APIs and prompting |
-| [Google Gemini Documentation](https://ai.google.dev/docs) | Multimodal applications |
-| [Ollama Documentation](https://github.com/ollama/ollama) | Local model APIs |
-| [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/) | Building AI backend services |
+| Wk | Task — done when | Resources |
+|---|---|---|
+| 5 | **One interface, four providers.** A CLI that sends the same prompt to OpenAI, Anthropic, Gemini and local Ollama behind a single abstraction; prints tokens, latency and cost per call. Done when all four run from one command. | [OpenAI prompt guide](https://platform.openai.com/docs/guides/prompt-engineering), [Anthropic docs](https://docs.anthropic.com/), [Gemini docs](https://ai.google.dev/docs), [Ollama](https://github.com/ollama/ollama) |
+| 6 | **Streaming + structured output + one tool call.** A FastAPI service that streams tokens (SSE), validates responses against a JSON schema, and executes one function call. Done when malformed model output is rejected, not silently accepted. | [Structured outputs](https://platform.openai.com/docs/guides/structured-outputs), [Function calling](https://platform.openai.com/docs/guides/function-calling), [FastAPI](https://fastapi.tiangolo.com/tutorial/), [Cookbook](https://cookbook.openai.com/) |
+| 7 | **Multimodal + local inference.** An endpoint that extracts fields from a scanned invoice image; same job run against a local model via Ollama. Done when you can state the accuracy/latency/cost difference between hosted and local. | [Gemini multimodal](https://ai.google.dev/docs), [Ollama](https://github.com/ollama/ollama) |
+| 8 | **Document processor v1.** Invoices, statements and contracts → typed JSON, with a comparison table over 3 models. Done when 30 documents are processed and scored on accuracy, cost and p95 latency. | [Cookbook](https://cookbook.openai.com/), [FSLLM bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) |
 
-| Week | Focus |
-|---|---|
-| 5 | Model APIs and prompt engineering |
-| 6 | Streaming, structured outputs and function calling |
-| 7 | Multimodal AI and local inference |
-| 8 | Document processing service |
-
-**Project — Intelligent document processor.** Extract structured information from invoices, financial statements and contracts. Compare models on **accuracy, cost and latency** — the comparison is the point; a single-model demo proves nothing.
+**Project — Intelligent document processor.** Extraction accuracy is the headline number; cost and latency are the argument. A single-model demo proves nothing.
 
 ---
 
 ## Month 3 — Advanced RAG
 
-**Primary course:** [Qdrant Essentials](https://qdrant.tech/course/essentials/) — hands-on vector search engineering.
-The most relevant RAG material for a backend engineer: vector search, HNSW, hybrid retrieval, reranking, quantization and retrieval *evaluation*.
+**Primary course:** [Qdrant Essentials](https://qdrant.tech/course/essentials/) — vector search, HNSW, hybrid retrieval, reranking, quantization, evaluation.
+**Papers:** *RAG* · *Dense Passage Retrieval* · *Lost in the Middle* · *ColBERT*
 
-| Resource | What to learn |
-|---|---|
-| [Sentence Transformers](https://sbert.net/) | Embedding models |
-| [pgvector](https://github.com/pgvector/pgvector) | PostgreSQL vector search |
-| [Qdrant Hybrid Search Tutorial](https://qdrant.tech/documentation/tutorials-basics/) | Hybrid search and reranking |
-| [LlamaIndex Documentation](https://docs.llamaindex.ai/) | Document ingestion and retrieval |
-| [Ragas](https://docs.ragas.io/) | RAG evaluation |
-| [DeepLearning.AI Short Courses](https://www.deeplearning.ai/short-courses/) | Additional guided RAG exercises |
+| Wk | Task — done when | Resources |
+|---|---|---|
+| 9 | **Embeddings + baseline recall.** Embed 5,000 chunks, retrieve top-k by cosine, and measure recall@5 against a hand-labelled set of 50 queries. Done when you have a baseline number to beat. | [Sentence Transformers](https://sbert.net/), [Qdrant concepts](https://qdrant.tech/documentation/concepts/) |
+| 10 | **Two indexes, measured.** Qdrant (HNSW) and pgvector on the same corpus; sweep HNSW `m`/`ef_construct`. Done when you can plot recall vs latency and pick a config with a reason. | [pgvector](https://github.com/pgvector/pgvector), [Qdrant indexing](https://qdrant.tech/documentation/concepts/indexing/) |
+| 11 | **Chunking and filters.** 256 / 512 / 1024-token chunks, with and without metadata filters. Done when recall@5 is measured for all six combinations. | [LlamaIndex ingestion](https://docs.llamaindex.ai/), [Qdrant filtering](https://qdrant.tech/documentation/concepts/filtering/) |
+| 12 | **Hybrid + rerank.** BM25 + dense with a cross-encoder reranker, compared against dense-only. Done when you can say what hybrid bought you, in numbers. | [Qdrant hybrid tutorial](https://qdrant.tech/documentation/tutorials-basics/), [Sentence Transformers rerankers](https://sbert.net/) |
+| 13 | **Repo assistant, evaluated.** Index Kubernetes; answers cite file and function. Done when Ragas scores faithfulness and answer-relevance, and every claim links to a real path. | [Ragas](https://docs.ragas.io/), [DeepLearning.AI short courses](https://www.deeplearning.ai/short-courses/) |
 
-**Papers:** *Retrieval-Augmented Generation* · *Dense Passage Retrieval* · *Lost in the Middle* · *ColBERT*
-
-| Week | Focus |
-|---|---|
-| 9 | Embeddings and vector similarity |
-| 10 | Vector databases and indexing |
-| 11 | Chunking and metadata filtering |
-| 12 | Hybrid search and reranking |
-| 13 | RAG evaluation and final project |
-
-**Project — GitHub repository assistant.** Index a large open-source repo (Kubernetes) and answer architectural and implementation questions **with references to actual files and functions**. Cited answers or it doesn't count.
+**Project — GitHub repository assistant.** Cited answers or it doesn't count: every response references an actual file and function, and the eval set proves it.
 
 ---
 
 ## Month 4 — Agentic AI & MCP
 
-**Primary courses:** [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course) — theory and practical assignments · [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course) — practical MCP implementations.
+**Primary courses:** [HF AI Agents Course](https://huggingface.co/learn/agents-course) · [HF MCP Course](https://huggingface.co/learn/mcp-course)
+**Papers:** *ReAct* · *Toolformer* · *Reflexion*
 
-| Resource | What to learn |
-|---|---|
-| [LangChain Academy](https://academy.langchain.com/) | LangGraph and agent orchestration |
-| [Model Context Protocol](https://modelcontextprotocol.io/) | Protocol architecture |
-| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Building servers and clients |
-| [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) | Go-based infrastructure tools |
-| [Building Effective Agents — Anthropic](https://www.anthropic.com/research/building-effective-agents) | Agent architecture patterns |
-| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | Agent implementation and tracing |
+| Wk | Task — done when | Resources |
+|---|---|---|
+| 14 | **Agent loop from scratch.** Tool registry, ReAct-style loop, max-steps, structured errors. No framework. Done when it solves 5 of 10 scripted tasks and you can trace every step. | [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents), [ReAct](https://arxiv.org/abs/2210.03629) |
+| 15 | **Same loop in LangGraph.** State, checkpoints, memory, retries, human-in-the-loop interrupt. Done when you can resume a run after a crash and explain what the framework gave you for free. | [LangChain Academy](https://academy.langchain.com/) |
+| 16 | **Two MCP servers, in Go.** One wrapping the Kubernetes API (read-only), one wrapping Prometheus queries. Done when a client discovers tools and calls them. | [MCP spec](https://modelcontextprotocol.io/), [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk), [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) |
+| 17 | **K8s troubleshooting agent + approval gate.** Investigate → probable cause → proposed remediation → **human approves before any change**. Done when a destructive action is impossible without approval, and cost per successful task is recorded. | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/), [MCP course](https://huggingface.co/learn/mcp-course) |
 
-**Papers:** *ReAct: Reasoning and Acting* · *Toolformer* · *Reflexion*
-
-| Week | Focus |
-|---|---|
-| 14 | Agent loops and tool calling from scratch |
-| 15 | LangGraph, state management and memory |
-| 16 | MCP servers and clients |
-| 17 | Human approvals, recovery and agent project |
-
-**Project — Kubernetes AI troubleshooting agent.** MCP integrations for Kubernetes, Prometheus and Grafana. The agent investigates incidents, proposes a root cause and recommends remediation — **with human approval required before any infrastructure change.** Write the MCP server in Go; that's the part that makes it infrastructure rather than a demo.
+**Project — Kubernetes AI troubleshooting agent.** MCP integrations for Kubernetes, Prometheus and Grafana; root-cause with evidence; remediation gated on human approval. Writing the server in Go is what makes it infrastructure instead of a demo.
 
 ---
 
 ## Month 5 — Open-source models & fine-tuning
 
-**Primary course:** [Hugging Face LLM Course](https://huggingface.co/learn/llm-course) — revisit with the emphasis on datasets, training, fine-tuning and evaluation.
+**Primary course:** [HF LLM Course](https://huggingface.co/learn/llm-course) — revisit for datasets, training, fine-tuning, evaluation.
+**Papers:** *LoRA* · *QLoRA* · *DPO*
 
-| Resource | What to learn |
-|---|---|
-| [HF Transformers](https://huggingface.co/docs/transformers) | Model internals and inference |
-| [HF Datasets](https://huggingface.co/docs/datasets) | Training data preparation |
-| [HF PEFT](https://huggingface.co/docs/peft) | Parameter-efficient fine-tuning |
-| [HF TRL](https://huggingface.co/docs/trl) | Supervised fine-tuning and post-training |
-| [Unsloth](https://docs.unsloth.ai/) | Efficient fine-tuning |
-| [Apple MLX](https://ml-explore.github.io/mlx/) | Apple Silicon ML framework |
-| [MLX-LM](https://github.com/ml-explore/mlx-examples/tree/main/llms) | Local inference and fine-tuning on Mac |
-| [vLLM](https://docs.vllm.ai/) | High-performance inference |
+| Wk | Task — done when | Resources |
+|---|---|---|
+| 18 | **Read three model architectures.** Load 3 open-weight models, inspect configs (layers, heads, vocab), compare tokenizers on the same text. Done when you can predict parameter count from the config. | [HF Transformers](https://huggingface.co/docs/transformers), [HF models](https://huggingface.co/models) |
+| 19 | **Quantization on the M4.** 4-bit vs 8-bit vs fp16 via MLX; measure tokens/sec, memory and a quality delta on 20 prompts. Done when you know what quantization costs you. | [MLX](https://ml-explore.github.io/mlx/), [MLX-LM](https://github.com/ml-explore/mlx-examples/tree/main/llms) |
+| 20 | **Build the dataset.** 500 incident reports (synthetic + public) → cleaned, deduped, split, with a label schema. Done when a reviewer can reproduce the split from a seed. | [HF Datasets](https://huggingface.co/docs/datasets), [Unsloth data prep](https://docs.unsloth.ai/) |
+| 21 | **LoRA fine-tune + benchmark.** Base vs fine-tuned vs commercial API on the same 100-row test set. Done when accuracy **and** cost per 1,000 classifications are both reported. | [PEFT](https://huggingface.co/docs/peft), [TRL](https://huggingface.co/docs/trl) |
 
-**Papers:** *LoRA* · *QLoRA* · *Direct Preference Optimization*
-
-| Week | Focus |
-|---|---|
-| 18 | Open-weight model architectures |
-| 19 | Quantization and local inference |
-| 20 | Dataset preparation and LoRA |
-| 21 | Fine-tuning and benchmarking |
-
-**Project — Technical incident classification model.** Fine-tune a small model on a set of technical incidents; compare base model vs fine-tuned vs commercial APIs on accuracy and cost per 1,000 classifications. Start with MLX on the M4 MacBook; move to cloud NVIDIA GPUs only when CUDA-dependent tooling demands it.
+**Project — Technical incident classification model.** Accuracy *and* cost per 1,000, across three options. Start on MLX; move to cloud GPUs only when CUDA-dependent tooling forces it.
 
 ---
 
 ## Month 6 — Production AI systems
 
-**Primary courses:** [Full Stack Deep Learning — LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) (deployment, evaluation, production engineering) · [Stanford CS336](https://stanford-cs336.github.io/) (advanced systems: resource accounting, GPU performance, optimisation).
+**Primary courses:** [FSDL LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) (deployment, evaluation) · [CS336](https://stanford-cs336.github.io/) (resource accounting, GPU performance).
+**Papers:** *PagedAttention* · *FlashAttention* · *Speculative Decoding* · *DistServe*
 
-| Resource | What to learn |
-|---|---|
-| [LiteLLM](https://docs.litellm.ai/) | AI gateways, routing, budgets and fallback |
-| [vLLM](https://docs.vllm.ai/) | Model serving and batching |
-| [Langfuse](https://langfuse.com/docs) | AI observability and tracing |
-| [DeepEval](https://docs.confident-ai.com/) | Automated evaluations |
-| [NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/) | GPU infrastructure |
-| [KubeRay](https://docs.ray.io/en/latest/cluster/kubernetes/index.html) | Distributed AI workloads |
-| [Ray Serve](https://docs.ray.io/en/latest/serve/index.html) | Distributed inference |
-| [OWASP GenAI Security](https://genai.owasp.org/) | LLM application security |
-| [HF LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard) | Historical model benchmarking approaches |
+| Wk | Task — done when | Resources |
+|---|---|---|
+| 22 | **Serve it properly.** vLLM behind LiteLLM; measure tokens/sec across batch sizes and concurrency, with queue time separated from compute time. | [vLLM](https://docs.vllm.ai/), [LiteLLM](https://docs.litellm.ai/) |
+| 23 | **Evals as a gate.** Langfuse tracing + DeepEval suite wired into CI; a regression blocks the merge. Done when a deliberately degraded prompt fails the gate. | [Langfuse](https://langfuse.com/docs), [DeepEval](https://docs.confident-ai.com/) |
+| 24 | **GPU + distributed.** Ray Serve on KubeRay with the GPU operator; cost per 1,000 requests measured. Done when you can explain what your batching and replica count cost. | [KubeRay](https://docs.ray.io/en/latest/cluster/kubernetes/index.html), [Ray Serve](https://docs.ray.io/en/latest/serve/index.html), [GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/) |
+| 25 | **Threat model + injection suite.** OWASP LLM top-10 mapped to *your* system; a prompt-injection test set that must fail closed. Done when attacks are blocked by design, not by prompt wording. | [OWASP GenAI](https://genai.owasp.org/) |
+| 26 | **Capstone: end to end.** Serving + tracing + eval gate + threat model + cost-per-request, documented in one README. Done when someone else can deploy it from your docs. | [HF Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard) for model selection context |
 
-**Papers:** *PagedAttention (vLLM)* · *FlashAttention* · *Speculative Decoding* · *DistServe*
+> Weeks 22–26 were not in the original plan — added to match the resources listed for this month. Edit freely.
 
-| Week | Focus |
-|---|---|
-| 22 | Deployment and serving: vLLM, batching, autoscaling |
-| 23 | Evals in production: DeepEval, Langfuse, regression gates |
-| 24 | GPU and distributed infrastructure: operator, KubeRay, Ray Serve, cost per token |
-| 25 | Security and guardrails: OWASP LLM top 10, prompt injection, approval gates |
-| 26 | Capstone: end-to-end system, benchmarked and documented |
-
-> Weeks 22–26 were not in the original plan; they're my extension to match the resources listed for this month. Edit freely.
-
-**Project — Capstone.** One system, end to end: an existing service (most likely the Kubernetes troubleshooting agent from Month 4) deployed with vLLM or a managed gateway, traced in Langfuse, gated by automated evals, with a cost-per-request figure and a documented threat model.
+**Project — Capstone.** Most likely the Month 4 agent, productionised: served, traced, gated by evals, with a cost-per-request figure and a threat model.
 
 ---
 
 ## How this plan bends for my situation
 
-I'm an infrastructure engineer, not an ML researcher. Three deliberate calibrations:
+I'm an infrastructure engineer, not an ML researcher. Three calibrations:
 
 1. **Months 1 and 5 are the only deep-ML months.** Everything else is engineering. Understanding attention matters; reproducing a training pipeline from a paper does not.
-2. **Month 4 is the highest-value month** — MCP server in Go, K8s/Prometheus/Grafana integrations, human approval gates. That's the intersection of what I already know and what the market is short of.
-3. **Evals appear in Month 3 and again in Month 6.** That's later than I'd choose (see the note in the repo README), and it's the one structural change I'd make: pull a minimal eval harness into Month 2, so Months 3–6 each have something to measure against.
+2. **Month 4 is the highest-value month** — MCP server in Go, K8s/Prometheus/Grafana, approval gates. That's the intersection of what I know and what the market is short of.
+3. **Evals are pulled forward.** The plan puts them in Months 3 and 6; I want a minimal harness by Month 2, so Months 3–6 each have a baseline. Recorded in the README as a deliberate deviation.
